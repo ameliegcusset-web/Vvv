@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Clicker Multijoueur</title>
+  <style>
+    body {
+      background:#111;
+      color:white;
+      font-family:Arial;
+      text-align:center;
+      padding-top:50px;
+    }
+    button {
+      font-size:30px;
+      padding:20px 50px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🖱️ Clicker Multijoueur</h1>
+  <button onclick="clicker()">CLIQUE</button>
+  <h2>Score partagé : <span id="score">0</span></h2>
+
+  <!-- 1️⃣ Ajouter les scripts Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <script>
+    // 2️⃣ Remplace ces valeurs par les tiennes
+    const firebaseConfig = {
+      apiKey: "AIzaSyAIXqc7YsqMqHtU4btNduCEs1RgKeBrQaU",
+      authDomain: "cliker-4912e.firebaseapp.com",
+      databaseURL: "https://cliker-4912e-default-rtdb.firebaseio.com",
+      projectId: "cliker-4912e"
+    };
+
+    // 3️⃣ Initialiser Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    const db = firebase.database();
+    const scoreRef = db.ref("score");
+
+    // 4️⃣ Affichage du score en temps réel
+    scoreRef.on("value", snap => {
+      document.getElementById("score").textContent = snap.val() || 0;
+    });
+
+    // 5️⃣ Ajouter 1 au score quand on clique
+    function clicker() {
+      scoreRef.transaction(current => (current || 0) + 1);
+    }
+  </script>
+
+</body>
+</html>
